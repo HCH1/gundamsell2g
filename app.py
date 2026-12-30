@@ -87,27 +87,3 @@ st.markdown('<h2 class="section-title">代工服務 · Commission Service</h2>',
 cols=st.columns(3)
 for c,title,desc in zip(cols,["BUILD","PAINT","CUSTOMIZE"],["組裝 / Assembly","上色 / Airbrush & Hand Paint","改造 / Detailing & Custom Parts"]):
     with c: st.markdown(f'<div class="service"><h3>{title}</h3><p>{desc}</p></div>',unsafe_allow_html=True)
-st.markdown("### 代工詢價 · Request a Quote")
-SELLER_EMAIL = "theonee730801@gmail.com"
-with st.form("quote_form"):
-    name=st.text_input("Name / 姓名")
-    email=st.text_input("Email / 電郵")
-    model=st.text_input("Model / 模型")
-    service=st.selectbox("Service / 服務",["Assembly / 組裝","Painting / 上色","Custom Detailing / 改造","Full Build / 全套代工"])
-    details=st.text_area("Project details / 需求說明")
-    submitted=st.form_submit_button("Submit Request / 提交詢價")
-if submitted:
-    subject = f"N1 Mecha Works Quote Request - {model or 'Model Commission'}"
-    body = (
-        f"Name: {name}\\n"
-        f"Customer Email: {email}\\n"
-        f"Model: {model}\\n"
-        f"Service: {service}\\n"
-        f"Project Details: {details}\\n"
-    )
-    mailto_url = f"mailto:{SELLER_EMAIL}?subject={quote(subject)}&body={quote(body)}"
-    st.success(f"Request details prepared. Click below to open an email addressed to {SELLER_EMAIL}.")
-    st.link_button("Open Email Draft / 開啟郵件草稿", mailto_url)
-    st.caption("Your email app will open with the seller address and request details filled in. Please review and send it there; this form does not send email automatically.")
-st.markdown("---")
-st.markdown("**N1 MECHA WORKS** · PLASTIC MODEL STUDIO")
