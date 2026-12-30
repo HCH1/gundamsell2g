@@ -1,5 +1,5 @@
 from pathlib import Path
-import re, base64, html
+import re, html
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).parent
@@ -8,8 +8,9 @@ HERO = ROOT / "assets" / "hero_banner.jpg"
 OUT = ROOT / "index.html"
 XLSX = ROOT / "product_catalog.xlsx"
 
-def data_uri(path):
-    return "data:image/jpeg;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+def image_path(path):
+    # Keep HTML lightweight; images are served as adjacent project files.
+    return path.relative_to(ROOT).as_posix()
 
 def read_products():
     rows = []
@@ -67,7 +68,7 @@ def make_cards(items):
     cards = []
     for p in items:
         cards.append(
-            '<article class="product"><img src="' + data_uri(p["image"]) + '" alt="' + html.escape(p["name"]) + '">'
+            '<article class="product"><img src="' + html.escape(image_path(p["image"])) + '" alt="' + html.escape(p["name"]) + '">'
             '<div class="pid">' + html.escape(p["id"]) + '</div><h3>' + html.escape(p["name"]) + '</h3>'
             '<p class="meta">' + html.escape(p["category"]) + (' · ' + html.escape(p["grade"]) if p["grade"] else '') + '</p>'
             '<p>' + html.escape(p["description"]) + '</p><b class="price">' + p["price"] + '</b></article>'
@@ -75,9 +76,9 @@ def make_cards(items):
     return "\n".join(cards)
 cards_html = make_cards(gd_products)
 sell_cards_html = make_cards(sell_products)
-hero_uri = data_uri(HERO) if HERO.exists() else ""
+hero_uri = image_path(HERO) if HERO.exists() else ""
 TEXTURE = ROOT / "assets" / "mecha_blue_texture.jpg"
-texture_uri = data_uri(TEXTURE) if TEXTURE.exists() else hero_uri
+texture_uri = image_path(TEXTURE) if TEXTURE.exists() else hero_uri
 template = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>N1 Mecha Works | Custom Model Studio</title><style>
 *{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans",sans-serif;background:#f4f5f8;color:#111}

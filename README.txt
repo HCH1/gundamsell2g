@@ -46,3 +46,21 @@ When deploying, upload/commit the complete project folder contents to GitHub,
 make sure app.py and requirements.txt are in the repository root (or both in
 the same app subfolder), then reboot the Streamlit app so Cloud installs the
 declared packages. Keep only one dependency manifest in the repository.
+
+
+V2H SPEED / DEPLOYMENT NOTES
+----------------------------
+- index.html is now generated with relative image references (images/GD001.jpg,
+  assets/hero_banner.jpg) rather than embedding every JPG as base64. This makes
+  the generated HTML dramatically smaller and reduces duplicate image data in Git.
+- Keep requirements.txt unchanged when only updating product photos or Excel.
+  Streamlit Community Cloud can apply ordinary code/content commits without a
+  full dependency rebuild; changing requirements triggers dependency resolution.
+- Streamlit Community Cloud may hibernate inactive apps (roughly after 12 hours),
+  so a first visit after inactivity can still take longer as the app wakes up.
+- Product updates: add/replace JPGs in images/, edit product_catalog.xlsx,
+  run update_website.bat, then commit/push the project to GitHub. The HTML and
+  images are separate files and index.html stays lightweight.
+- Quote form: Submit Request creates a prefilled mailto email draft to
+  theonee730801@gmail.com. It opens the visitor's configured email app; user
+  must review and send. It does not send mail silently from Streamlit.
